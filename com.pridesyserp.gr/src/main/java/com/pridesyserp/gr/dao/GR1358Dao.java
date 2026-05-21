@@ -1,0 +1,17 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.pridesyserp.gr.dao;
+
+import java.util.Map;
+import com.pridesyserp.gr.jpa.entity.GrBooking;
+
+/**
+ * @author Md. Meher Dewan on 23th April 2026
+ */
+
+public interface GR1358Dao extends BaseDao {
+	Map gr1358BookingPreInsert(GrBooking data);
+}

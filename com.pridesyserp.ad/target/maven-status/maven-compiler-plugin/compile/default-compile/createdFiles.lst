@@ -1,0 +1,10 @@
+com\pridesyserp\ad\controller\Ad1001Controller.class
+com\pridesyserp\ad\service\AD1002Service.class
+com\pridesyserp\ad\Application.class
+com\pridesyserp\ad\service\TestService.class
+com\pridesyserp\ad\controller\BaseController.class
+com\pridesyserp\ad\jpa\repo\JavaApiIntegrationRepo.class
+com\pridesyserp\ad\jpa\entity\demo.class
+com\pridesyserp\ad\dao\BaseDao.class
+com\pridesyserp\ad\jpa\entity\JavaApiIntegration.class
+com\pridesyserp\ad\jpa\repo\demo.class

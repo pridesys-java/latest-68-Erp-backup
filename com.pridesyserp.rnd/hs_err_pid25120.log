@@ -1,0 +1,230 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (malloc) failed to allocate 1312256 bytes for Chunk::new
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   The process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Zero Based Compressed Oops mode in which the Java heap is
+#     placed in the first 32GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 32GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (allocation.cpp:389), pid=25120, tid=0x0000000000002cf8
+#
+# JRE version: Java(TM) SE Runtime Environment (8.0_202-b08) (build 1.8.0_202-b08)
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (25.202-b08 mixed mode windows-amd64 compressed oops)
+# Failed to write core dump. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000000001e306800):  JavaThread "C2 CompilerThread1" daemon [_thread_in_native, id=11512, stack(0x000000001ec80000,0x000000001ed80000)]
+
+Stack: [0x000000001ec80000,0x000000001ed80000]
+[error occurred during error reporting (printing stack bounds), id 0xc0000005]
+
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+
+
+Current CompileTask:
+C2:  12440 1517   !   4       java.net.URLClassLoader$1::run (63 bytes)
+
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+  0x000000001e310800 JavaThread "Service Thread" daemon [_thread_blocked, id=17720, stack(0x000000001ef80000,0x000000001f080000)]
+  0x000000001e30d800 JavaThread "C1 CompilerThread3" daemon [_thread_blocked, id=14984, stack(0x000000001ee80000,0x000000001ef80000)]
+  0x000000001e30a800 JavaThread "C2 CompilerThread2" daemon [_thread_blocked, id=25684, stack(0x000000001ed80000,0x000000001ee80000)]
+=>0x000000001e306800 JavaThread "C2 CompilerThread1" daemon [_thread_in_native, id=11512, stack(0x000000001ec80000,0x000000001ed80000)]
+  0x000000001e2b0800 JavaThread "C2 CompilerThread0" daemon [_thread_in_native, id=24020, stack(0x000000001eb80000,0x000000001ec80000)]
+  0x000000001e2af000 JavaThread "Attach Listener" daemon [_thread_blocked, id=18012, stack(0x000000001ea80000,0x000000001eb80000)]
+  0x000000001e2b6000 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=2136, stack(0x000000001e980000,0x000000001ea80000)]
+  0x000000001e2a0800 JavaThread "Finalizer" daemon [_thread_blocked, id=13548, stack(0x000000001e780000,0x000000001e880000)]
+  0x000000001c4bd000 JavaThread "Reference Handler" daemon [_thread_blocked, id=24440, stack(0x000000001e680000,0x000000001e780000)]
+  0x0000000002c03800 JavaThread "main" [_thread_in_Java, id=9608, stack(0x0000000002960000,0x0000000002a60000)]
+
+Other Threads:
+  0x000000001c4b9000 VMThread [stack: 0x000000001e180000,0x000000001e280000] [id=23700]
+  0x000000001e313000 WatcherThread [stack: 0x000000001f080000,0x000000001f180000] [id=4328]
+
+VM state:not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+heap address: 0x00000006c5e00000, size: 4002 MB, Compressed Oops mode: Zero based, Oop shift amount: 3
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 3
+Compressed class space size: 1073741824 Address: 0x00000007c0000000
+
+Heap:
+ PSYoungGen      total 75264K, used 25322K [0x000000076ca00000, 0x0000000775d00000, 0x00000007c0000000)
+  eden space 64512K, 22% used [0x000000076ca00000,0x000000076d857000,0x0000000770900000)
+  from space 10752K, 98% used [0x0000000770900000,0x0000000771363980,0x0000000771380000)
+  to   space 10752K, 0% used [0x0000000775280000,0x0000000775280000,0x0000000775d00000)
+ ParOldGen       total 172032K, used 8K [0x00000006c5e00000, 0x00000006d0600000, 0x000000076ca00000)
+  object space 172032K, 0% used [0x00000006c5e00000,0x00000006c5e02000,0x00000006d0600000)
+ Metaspace       used 13355K, capacity 13630K, committed 13824K, reserved 1060864K
+  class space    used 1669K, capacity 1778K, committed 1792K, reserved 1048576K
+
+Card table byte_map: [0x00000000120c0000,0x00000000128a0000] byte_map_base: 0x000000000ea91000
+
+Marking Bits: (ParMarkBitMap*) 0x0000000053975ce0
+ Begin Bits: [0x00000000135e0000, 0x0000000017468000)
+ End Bits:   [0x0000000017468000, 0x000000001b2f0000)
+
+Polling page: 0x0000000001140000
+
+CodeCache: size=245760Kb used=5310Kb max_used=5332Kb free=240450Kb
+ bounds [0x0000000002d00000, 0x0000000003240000, 0x0000000011d00000]
+ total_blobs=1846 nmethods=1519 adapters=239
+ compilation: enabled
+
+Compilation events (10 events):
+Event: 12.213 Thread 0x000000001e30a800 1518       4       java.lang.String::toCharArray (25 bytes)
+Event: 12.214 Thread 0x000000001e30a800 nmethod 1518 0x0000000003236250 code [0x00000000032363a0, 0x00000000032364d8]
+Event: 12.214 Thread 0x000000001e30a800 1519       4       org.codehaus.plexus.util.xml.pull.MXParser::isS (30 bytes)
+Event: 12.215 Thread 0x000000001e30a800 nmethod 1519 0x0000000003208a90 code [0x0000000003208bc0, 0x0000000003208c58]
+Event: 12.229 Thread 0x000000001e30d800 1520       3       java.util.regex.Pattern::isSupplementary (20 bytes)
+Event: 12.229 Thread 0x000000001e30d800 nmethod 1520 0x0000000003238dd0 code [0x0000000003238f40, 0x0000000003239210]
+Event: 12.229 Thread 0x000000001e30d800 1521       3       java.lang.Character::isSurrogate (18 bytes)
+Event: 12.229 Thread 0x000000001e30d800 nmethod 1521 0x0000000003238a50 code [0x0000000003238ba0, 0x0000000003238d70]
+Event: 12.229 Thread 0x000000001e30d800 1522       3       java.util.regex.Pattern::peek (26 bytes)
+Event: 12.230 Thread 0x000000001e30d800 nmethod 1522 0x00000000032384d0 code [0x0000000003238640, 0x0000000003238908]
+
+GC Heap History (2 events):
+Event: 9.530 GC heap before
+{Heap before GC invocations=1 (full 0):
+ PSYoungGen      total 75264K, used 64512K [0x000000076ca00000, 0x0000000771e00000, 0x00000007c0000000)
+  eden space 64512K, 100% used [0x000000076ca00000,0x0000000770900000,0x0000000770900000)
+  from space 10752K, 0% used [0x0000000771380000,0x0000000771380000,0x0000000771e00000)
+  to   space 10752K, 0% used [0x0000000770900000,0x0000000770900000,0x0000000771380000)
+ ParOldGen       total 172032K, used 0K [0x00000006c5e00000, 0x00000006d0600000, 0x000000076ca00000)
+  object space 172032K, 0% used [0x00000006c5e00000,0x00000006c5e00000,0x00000006d0600000)
+ Metaspace       used 11619K, capacity 11810K, committed 12160K, reserved 1060864K
+  class space    used 1443K, capacity 1544K, committed 1664K, reserved 1048576K
+Event: 9.906 GC heap after
+Heap after GC invocations=1 (full 0):
+ PSYoungGen      total 75264K, used 10638K [0x000000076ca00000, 0x0000000775d00000, 0x00000007c0000000)
+  eden space 64512K, 0% used [0x000000076ca00000,0x000000076ca00000,0x0000000770900000)
+  from space 10752K, 98% used [0x0000000770900000,0x0000000771363980,0x0000000771380000)
+  to   space 10752K, 0% used [0x0000000775280000,0x0000000775280000,0x0000000775d00000)
+ ParOldGen       total 172032K, used 8K [0x00000006c5e00000, 0x00000006d0600000, 0x000000076ca00000)
+  object space 172032K, 0% used [0x00000006c5e00000,0x00000006c5e02000,0x00000006d0600000)
+ Metaspace       used 11619K, capacity 11810K, committed 12160K, reserved 1060864K
+  class space    used 1443K, capacity 1544K, committed 1664K, reserved 1048576K
+}
+
+Deoptimization events (9 events):
+Event: 4.301 Thread 0x0000000002c03800 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000000002e9746c method=java.lang.String.indexOf([CII[CIII)I @ 3
+Event: 5.825 Thread 0x0000000002c03800 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000000002eb7aa8 method=org.codehaus.plexus.util.xml.pull.MXParser.more()C @ 8
+Event: 6.330 Thread 0x0000000002c03800 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000000002fc8bcc method=org.codehaus.plexus.util.xml.pull.MXParser.nextImpl()I @ 200
+Event: 6.808 Thread 0x0000000002c03800 Uncommon trap: reason=range_check action=make_not_entrant pc=0x00000000030086e8 method=sun.reflect.generics.parser.SignatureParser.current()C @ 34
+Event: 8.077 Thread 0x0000000002c03800 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000000002efb480 method=sun.misc.MetaIndex.mayContain(Ljava/lang/String;)Z @ 38
+Event: 11.487 Thread 0x0000000002c03800 Uncommon trap: reason=predicate action=maybe_recompile pc=0x0000000002f403a0 method=sun.net.www.ParseUtil.encodePath(Ljava/lang/String;Z)Ljava/lang/String; @ 36
+Event: 11.808 Thread 0x0000000002c03800 Uncommon trap: reason=unstable_if action=reinterpret pc=0x00000000031f8518 method=org.eclipse.sisu.inject.InjectorBindings.isAssignableFrom(Lcom/google/inject/TypeLiteral;Lcom/google/inject/Binding;)Z @ 14
+Event: 12.216 Thread 0x0000000002c03800 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000000002fcbe6c method=sun.nio.cs.StreamDecoder.implRead([CII)I @ 36
+Event: 12.216 Thread 0x0000000002c03800 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000000002fbea14 method=sun.nio.cs.StreamDecoder.implRead([CII)I @ 36
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (10 events):
+Event: 2.284 Thread 0x0000000002c03800 Exception <a 'java/lang/NullPointerException'> (0x000000076cf10bb0) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u202\12323\hotspot\src\share\vm\interpreter\linkResolver.cpp, line 1185]
+Event: 5.771 Thread 0x0000000002c03800 Exception <a 'java/lang/ArrayIndexOutOfBoundsException'> (0x000000076dd37ed0) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u202\12323\hotspot\src\share\vm\runtime\sharedRuntime.cpp, line 605]
+Event: 5.778 Thread 0x0000000002c03800 Exception <a 'java/lang/ArrayIndexOutOfBoundsException'> (0x000000076dd51780) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u202\12323\hotspot\src\share\vm\runtime\sharedRuntime.cpp, line 605]
+Event: 5.795 Thread 0x0000000002c03800 Exception <a 'java/lang/ArrayIndexOutOfBoundsException'> (0x000000076dd90b38) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u202\12323\hotspot\src\share\vm\runtime\sharedRuntime.cpp, line 605]
+Event: 5.806 Thread 0x0000000002c03800 Exception <a 'java/lang/NoClassDefFoundError': javax/enterprise/inject/Typed> (0x000000076ddba438) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u202\12323\hotspot\src\share\vm\classfile\systemDictionary.cpp, line 199]
+Event: 6.556 Thread 0x0000000002c03800 Exception <a 'java/lang/ArrayIndexOutOfBoundsException'> (0x000000076e526430) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u202\12323\hotspot\src\share\vm\runtime\sharedRuntime.cpp, line 605]
+Event: 6.557 Thread 0x0000000002c03800 Exception <a 'java/lang/ArrayIndexOutOfBoundsException'> (0x000000076e527fc0) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u202\12323\hotspot\src\share\vm\runtime\sharedRuntime.cpp, line 605]
+Event: 6.808 Thread 0x0000000002c03800 Exception <a 'java/lang/ArrayIndexOutOfBoundsException': 66> (0x000000076e805e08) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u202\12323\hotspot\src\share\vm\interpreter\interpreterRuntime.cpp, line 368]
+Event: 11.486 Thread 0x0000000002c03800 Exception <a 'java/lang/NoClassDefFoundError': com/google/inject/servlet/ServletModuleTargetVisitor> (0x000000076d2521a0) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u202\12323\hotspot\src\share\vm\classfile\systemDictionary.cpp, line 19
+Event: 11.486 Thread 0x0000000002c03800 Exception <a 'java/lang/NoClassDefFoundError'> (0x000000076d2521a0) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u202\12323\hotspot\src\share\vm\prims\jvm.cpp, line 1506]
+
+Events (10 events):
+Event: 12.227 loading class org/codehaus/plexus/interpolation/os/OperatingSystemUtils$EnvVarSource
+Event: 12.227 loading class org/codehaus/plexus/interpolation/os/OperatingSystemUtils$EnvVarSource done
+Event: 12.227 loading class org/codehaus/plexus/interpolation/os/OperatingSystemUtils$DefaultEnvVarSource
+Event: 12.227 loading class org/codehaus/plexus/interpolation/os/OperatingSystemUtils$DefaultEnvVarSource done
+Event: 12.227 loading class java/lang/ProcessEnvironment$CheckedKeySet
+Event: 12.228 loading class java/lang/ProcessEnvironment$CheckedKeySet done
+Event: 12.228 loading class org/apache/maven/settings/building/DefaultSettingsBuilder$1
+Event: 12.228 loading class org/apache/maven/settings/building/DefaultSettingsBuilder$1 done
+Event: 12.228 loading class org/codehaus/plexus/interpolation/SimpleRecursionInterceptor
+Event: 12.228 loading class org/codehaus/plexus/interpolation/SimpleRecursionInterceptor done
+
+
+Dynamic libraries:
+0x00007ff604ff0000 - 0x00007ff605027000 	C:\Java\jdk1.8.0_202\bin\java.exe
+0x00007ffba8630000 - 0x00007ffba8847000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ffba6f40000 - 0x00007ffba7004000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ffba5e50000 - 0x00007ffba61f6000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ffba8350000 - 0x00007ffba8400000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ffba6640000 - 0x00007ffba66e7000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ffba7720000 - 0x00007ffba77c6000 	C:\WINDOWS\System32\sechost.dll
+0x00007ffba73a0000 - 0x00007ffba74b7000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ffba7570000 - 0x00007ffba771e000 	C:\WINDOWS\System32\USER32.dll
+0x00007ffba5cb0000 - 0x00007ffba5cd6000 	C:\WINDOWS\System32\win32u.dll
+0x00007ffba79c0000 - 0x00007ffba79e9000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ffba5af0000 - 0x00007ffba5c08000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ffba5c10000 - 0x00007ffba5caa000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ffba6270000 - 0x00007ffba6381000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ffb87840000 - 0x00007ffb87ad3000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.22621.2361_none_2712ced57382f843\COMCTL32.dll
+0x00007ffba7970000 - 0x00007ffba79a1000 	C:\WINDOWS\System32\IMM32.DLL
+0x0000000053a00000 - 0x0000000053ad2000 	C:\Java\jdk1.8.0_202\jre\bin\msvcr100.dll
+0x0000000053150000 - 0x00000000539f5000 	C:\Java\jdk1.8.0_202\jre\bin\server\jvm.dll
+0x00007ffba7560000 - 0x00007ffba7568000 	C:\WINDOWS\System32\PSAPI.DLL
+0x00007ffb8cad0000 - 0x00007ffb8cad9000 	C:\WINDOWS\SYSTEM32\WSOCK32.dll
+0x00007ffba66f0000 - 0x00007ffba6761000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ffb9acf0000 - 0x00007ffb9ad24000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ffb9ab50000 - 0x00007ffb9ab5a000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ffb6d280000 - 0x00007ffb6d28f000 	C:\Java\jdk1.8.0_202\jre\bin\verify.dll
+0x00007ffb53bb0000 - 0x00007ffb53bd9000 	C:\Java\jdk1.8.0_202\jre\bin\java.dll
+0x00007ffb53600000 - 0x00007ffb53616000 	C:\Java\jdk1.8.0_202\jre\bin\zip.dll
+0x00007ffba7a40000 - 0x00007ffba8298000 	C:\WINDOWS\System32\SHELL32.dll
+0x00007ffba38d0000 - 0x00007ffba41c2000 	C:\WINDOWS\SYSTEM32\windows.storage.dll
+0x00007ffba7010000 - 0x00007ffba739a000 	C:\WINDOWS\System32\combase.dll
+0x00007ffba3790000 - 0x00007ffba38ce000 	C:\WINDOWS\SYSTEM32\wintypes.dll
+0x00007ffba6e40000 - 0x00007ffba6f33000 	C:\WINDOWS\System32\SHCORE.dll
+0x00007ffba65e0000 - 0x00007ffba663e000 	C:\WINDOWS\System32\shlwapi.dll
+0x00007ffba58e0000 - 0x00007ffba5906000 	C:\WINDOWS\SYSTEM32\profapi.dll
+0x0000000069ac0000 - 0x0000000069ae4000 	D:\netbeans-17-bin\netbeans\java\maven\lib\jansi-native\Windows\x86_64\jansi.dll
+
+VM Arguments:
+jvm_args: -Dclassworlds.conf=D:\netbeans-17-bin\netbeans\java\maven\bin\m2.conf -Dmaven.home=D:\netbeans-17-bin\netbeans\java\maven -Dlibrary.jansi.path=D:\netbeans-17-bin\netbeans\java\maven\lib\jansi-native -Dmaven.multiModuleProjectDirectory=D:\PRIDESYS MIDDLEWIRE\pride-erp\pride-book-pro-backend\com.pridesyserp.rnd 
+java_command: org.codehaus.plexus.classworlds.launcher.Launcher -Dmaven.ext.class.path=D:\netbeans-17-bin\netbeans\java\maven-nblib\netbeans-eventspy.jar -Dfile.encoding=UTF-8 --no-transfer-progress clean install
+java_class_path (initial): D:\netbeans-17-bin\netbeans\java\maven\boot\plexus-classworlds-2.6.0.jar
+Launcher Type: SUN_STANDARD
+
+Environment Variables:
+JAVA_HOME=C:\Java\jdk1.8.0_202
+PATH=C:\Program Files (x86)\VMware\VMware Workstation\bin\;D:\Oracle\Middleware\Oracle_FRHome1\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;D:\Oracle\Middleware\Oracle_FRHome1\opmn\bin;D:\Oracle\Middleware\Oracle_FRHome1\opmn\lib;D:\Oracle\Middleware\Oracle_FRHome1\perl\bin;C:\Program Files\TortoiseSVN\bin;D:\erp-report-builder\extra-lib\apache-maven-3.8.4\bin;D:\erp-report-builder\extra-lib\apache-maven-3.8.4\bin;C:\Java\jdk1.8.0_202\bin;C:\Program Files\Git\cmd;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files (x86)\Intel\Intel(R) Management Engine Components\DAL;C:\Program Files\Intel\Intel(R) Management Engine Components\DAL;C:\Users\Pridesys.8416\AppData\Local\Microsoft\WindowsApps;C:\Program Files\JetBrains\IntelliJ IDEA 2022.2\bin;C:\Users\Pridesys.8416\AppData\Local\Programs\Microsoft VS Code\bin
+USERNAME=Pridesys.8416
+LD_LIBRARY_PATH=D:\Oracle\Middleware\Oracle_FRHome1\lib
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 142 Stepping 10, GenuineIntel
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS: Windows 10.0 , 64 bit Build 22621 (10.0.22621.2361)
+
+CPU:total 8 (initial active 8) (4 cores per cpu, 2 threads per core) family 6 model 142 stepping 10, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, avx2, aes, clmul, erms, rtm, 3dnowpref, lzcnt, ht, tsc, tscinvbit, bmi1, bmi2, adx
+
+Memory: 4k page, physical 16387288k(576952k free), swap 31924084k(5304k free)
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (25.202-b08) for windows-amd64 JRE (1.8.0_202-b08), built on Dec 15 2018 19:54:30 by "java_re" with MS VC++ 10.0 (VS2010)
+
+time: Thu Oct 12 10:16:05 2023
+timezone: Bangladesh Standard Time
+elapsed time: 12 seconds (0d 0h 0m 12s)
+

@@ -1,0 +1,38 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.pridesyserp.ac.jpa.entity;
+
+import com.pridesyserp.core.model.Model;
+import java.sql.Date;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+
+/**
+ *
+ * @author Md. Muhaiminul Islam
+ */
+@Entity
+@Table(name = "AC_COMPANY_WISE_DATE_SETUP")
+public class AcCompanyWiseDateSetup extends Model{
+    
+    @Id
+    @Column(updatable = false)
+    public Long DATE_LOCK_NO;
+
+    @Column
+    public Long LOCK_COMPANY_NO;
+
+    @Column
+    public Date LOCK_DATE;
+
+    @Column
+    public Long APPROVE_STAT;
+    
+    @Column
+    public Long OPEN_DAYS;
+    
+}

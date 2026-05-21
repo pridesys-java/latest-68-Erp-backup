@@ -1,0 +1,86 @@
+package com.pridesyserp.hr.jpa.entity;
+
+import com.pridesyserp.core.model.Model;
+import com.pridesyserp.core.anotation.*;
+import java.sql.Date;
+import javax.validation.constraints.*;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import javax.persistence.Transient;
+
+@Entity
+@Table(name = "HR_OTHALLDEDDTL")
+public class HrOthalldeddtl extends Model {
+
+    @Column
+    public Long EMP_NO;
+
+    @Column(updatable = false)
+    public Long OTHALLDED_NO;
+
+    @Column
+    public Double ALLDED_AMT;
+
+//@Column
+//public Double ALLDED_PER;
+    @Column
+    public String PERON;
+
+    @Id
+    @Column(updatable = false)
+    public Long ALLDELDTL_NO;
+
+//@Column
+//public String DESCR;
+    @Column
+    public Long APPROVED_BY;
+
+    @Column
+    public Double MAX_AMT;
+
+    @Column
+    public Long PAID;
+
+//@Column
+//public Double PAID_AMT;
+    @Column
+    public Long CASH_RATIO;
+
+    @Column
+    public Long CHEQUE_RATIO;
+
+    @Column
+    public Double CASH_AMT;
+
+    @Column
+    public Double CHEQUE_AMT;
+
+    @Column
+    public Double DED_AMT;
+
+    @Column
+    public Double ELEMENT_NO;
+
+    @Column
+    public Date TRAN_DATE;
+
+    @Transient
+    public Date JOIN_DATE;
+
+    @Transient
+    public Long JOBTITLE_NO;
+
+    @Transient
+    public Double PERCENT;
+    @Transient
+    public String EMP_NAME_ID;
+    @Transient
+    public String ELEMENT_NAME;
+    @Transient
+    public String JOBTITLE;
+    @Transient
+    public String BU_NAME;
+
+}

@@ -1,0 +1,37 @@
+/com.pridesyserp.in/target/
+/com.pridesyserp.gr/target/
+/com.pridesyserp.pr/target/
+/com.pridesyserp.bi/target/
+/com.pridesyserp.kn/target/
+*/bin/*
+
+### STS ###
+.apt_generated
+*/.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+.class
+
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/build/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+

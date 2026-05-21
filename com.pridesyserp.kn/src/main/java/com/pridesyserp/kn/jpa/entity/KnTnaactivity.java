@@ -1,0 +1,41 @@
+package com.pridesyserp.kn.jpa.entity;
+
+import com.pridesyserp.core.model.Model;
+import java.util.List;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import javax.persistence.Transient;
+
+@Entity
+@Table(name = "GR_TNAACTIVITY")
+public class KnTnaactivity extends Model {
+
+    @Id
+    @Column(updatable = false)
+    public Long TNAACTIVITY_NO;
+
+    @Column
+    public String ACTIVITY_NAME;
+
+    @Column
+    public Long TNAACTIVITYGROUP_NO;
+
+    @Column
+    public Long ORDER_SL;
+
+    @Column
+    public String DESCR;
+
+    @Column
+    public Long TNAACTIVITYSUBGROUP_NO;
+
+    @Column
+    public Long REPORT_SHOW_FLAG;
+
+    @Transient
+    public List<GrTnanotifyuser> GR_TNANOTIFYUSER;
+
+    //#IMPORT_SECTION#
+}

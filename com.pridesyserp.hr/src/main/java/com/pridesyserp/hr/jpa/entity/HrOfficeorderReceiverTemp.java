@@ -1,0 +1,43 @@
+package com.pridesyserp.hr.jpa.entity;
+
+import com.pridesyserp.core.model.Model;
+import com.pridesyserp.core.anotation.*;
+import java.util.Date;
+import java.util.List;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import javax.persistence.Transient;
+
+@Entity
+@Table(name = "HR_OFFICEORDER_RECEIVER_TEMP")
+public class HrOfficeorderReceiverTemp extends Model {
+
+    @Id
+    @Column
+    public Long RECEIVER_TEMP_NO;
+
+    @Column
+    public Long EMP_NO;
+
+    @Column
+    public Long JOBTITLE_NO;
+
+    @Column
+    public String JOBTITLE;
+
+    @Column
+    public Long BU_NO;
+
+    @Column
+    public String BU_NAME;
+
+    @Column
+    public Long SL;
+
+    @Column
+    public Long APP_PROCESSTYPE_NO;
+
+    //#IMPORT_SECTION#
+}

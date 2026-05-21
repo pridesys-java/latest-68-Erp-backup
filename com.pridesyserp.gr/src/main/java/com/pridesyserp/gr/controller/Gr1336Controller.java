@@ -1,0 +1,30 @@
+package com.pridesyserp.gr.controller;
+
+import com.pridesyserp.core.model.AppResponse; 
+import com.pridesyserp.gr.service.GR1336Service; 
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.http.HttpStatus; 
+import org.springframework.http.MediaType; 
+import org.springframework.web.bind.annotation.RequestBody; 
+import org.springframework.web.bind.annotation.RequestMapping; 
+import org.springframework.web.bind.annotation.RequestMethod; 
+import org.springframework.web.bind.annotation.RestController; 
+import com.pridesyserp.gr.jpa.entity.GrOrderfab;
+//#IMPORT_SECTION#
+
+
+@RestController
+@RequestMapping(value = {"/gr/gr1336"}, method = RequestMethod.POST, consumes = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_FORM_URLENCODED_VALUE})
+public class Gr1336Controller extends BaseController{
+
+    @Autowired
+    GR1336Service service;
+
+        @RequestMapping("/gr-orderfab-single")
+    public AppResponse grOrderfabSingle(@RequestBody GrOrderfab data){
+        return AppResponse.build(HttpStatus.OK).body(service.grOrderfabSingle(data));
+    }
+
+    //#API_SECTION#
+
+} 

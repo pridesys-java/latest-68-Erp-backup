@@ -1,0 +1,32 @@
+package com.pridesyserp.kn.controller;
+
+import com.pridesyserp.core.model.AppResponse;
+import com.pridesyserp.kn.service.KN1110Service;
+import java.util.List;
+import java.util.Map;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+import com.pridesyserp.kn.jpa.entity.KnSmptype;
+//#IMPORT_SECTION#
+
+@RestController
+@RequestMapping(value = { "/kn/kn1110" }, method = RequestMethod.POST, consumes = { MediaType.APPLICATION_JSON_VALUE,
+		MediaType.APPLICATION_FORM_URLENCODED_VALUE })
+public class Kn1110Controller extends BaseController {
+
+	@Autowired
+	KN1110Service service;
+
+	@RequestMapping("/kn-smptype-list")
+	public AppResponse knSmptypeList(@RequestBody List<KnSmptype> data) {
+		return AppResponse.build(HttpStatus.OK).body(service.knSmptypeList(data));
+	}
+
+	// #API_SECTION#
+
+}

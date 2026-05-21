@@ -1,0 +1,44 @@
+package com.pridesyserp.ap.jpa.entity;
+
+import com.pridesyserp.core.model.Model;
+import com.pridesyserp.core.anotation.*;
+import java.sql.Clob;
+import java.util.Date;
+import java.util.List;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import javax.persistence.Transient;
+
+@Entity
+@Table(name = "AP_COMMOBJ")
+public class ApCommobj extends Model {
+
+    @Id
+    @Column(updatable = false)
+    public Long COMMOBJ_NO;
+
+    @Column
+    public String OBJECT_TYPE;
+
+    @Column
+    public String OBJECT_NAME;
+
+    @Column
+    public String API_NAME;
+
+    @Column
+    public String CHILD_IN_JSON;
+
+    @Column
+    public String JAVE_URL;
+
+    @Column
+    public String API_STATUS;
+
+    @Column
+    public Long PARENT_COMMOBJ_NO;
+
+//#IMPORT_SECTION#
+}

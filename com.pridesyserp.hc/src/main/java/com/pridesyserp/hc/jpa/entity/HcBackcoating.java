@@ -1,0 +1,23 @@
+package com.pridesyserp.hc.jpa.entity;
+
+import com.pridesyserp.core.model.Model;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+
+@Entity
+@Table(name = "HC_BACKCOATING")
+public class HcBackcoating extends Model {
+
+	@Id
+	@Column(updatable = false)
+	public Long BACKCOATING_NO;
+
+	@Column
+	public String BACKCOATING_NAME;
+
+	@Column
+	public Long ACTIVE_FLAG;
+
+}
